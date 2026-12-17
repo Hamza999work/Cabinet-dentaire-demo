@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Amal Dental Centre — Dr Karim Mansouri | Dentiste d'Excellence à Oujda</title>
+    <meta name="description" content="Cabinet dentaire de luxe à Oujda. Implants, facettes céramiques E-Max, orthodontie invisible et blanchiment LED par le Dr Karim Mansouri.">
+
+    <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & Cairo (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B1315',
+                        obsidianLight: '#132024',
+                        champagne: '#C8A97E',
+                        champagneLight: '#E5CFAF',
+                        tealRefined: '#0D5C63',
+                        tealSoft: '#147A82',
+                        offwhite: '#F8F9FA',
+                        ink: '#152024',
+                        muted: '#617075'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Cairo"', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 30px -5px rgba(200, 169, 126, 0.35)',
+                        'luxury': '0 25px 60px -15px rgba(11, 19, 21, 0.12)',
+                        'card-hover': '0 20px 45px -12px rgba(13, 92, 99, 0.16)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Typographie arabe automatique en mode RTL */
+        html[lang="ar"] body {
+            font-family: 'Cairo', sans-serif;
+        }
+        html[lang="ar"] .font-serif {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Animations ambiantes subtiles */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-16px) scale(1.04); }
+        }
+        .animate-float {
+            animation: floatSlow 8s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: floatSlow 10s ease-in-out infinite 2s;
+        }
+
+        /* Pulse doux WhatsApp */
+        @keyframes pulseGold {
+            0% { box-shadow: 0 0 0 0 rgba(200, 169, 126, 0.55); }
+            70% { box-shadow: 0 0 0 18px rgba(200, 169, 126, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(200, 169, 126, 0); }
+        }
+        .pulse-gold {
+            animation: pulseGold 2.4s infinite;
+        }
+
+        /* Bandeau défilant infini */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+        html[dir="rtl"] .marquee-track {
+            animation-direction: reverse;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Reveal au scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Effet lift + border glow sur cartes */
+        .treatment-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .treatment-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(200, 169, 126, 0.75);
+        }
+
+        /* Comparateur Avant / Après */
+        .ba-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+        }
+        .ba-after-wrapper {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+        .ba-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #E5CFAF, #C8A97E, #E5CFAF);
+            box-shadow: 0 0 18px rgba(200, 169, 126, 0.9);
+            cursor: ew-resize;
+            z-index: 20;
+        }
+        .ba-knob {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 9999px;
+            background: #0B1315;
+            border: 2px solid #C8A97E;
+            color: #E5CFAF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 16px rgba(200, 169, 126, 0.4);
+        }
+
+        /* Espace pour la barre fixe mobile */
+        @media (max-width: 767px) {
+            body {
+                padding-bottom: 74px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-offwhite text-ink font-sans antialiased selection:bg-champagne selection:text-obsidian overflow-x-hidden">
+
+    <!-- ==================== 1. STICKY GLASS NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/70 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            
+            <!-- Brand Logo -->
+            <a href="#accueil" class="flex items-center gap-3 group shrink-0">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-champagne to-champagneLight/70 p-[1.5px] shadow-gold-glow group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full rounded-full bg-obsidian flex items-center justify-center">
+                        <svg class="w-5 h-5 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5.5c-1.8-1.5-4.5-1.5-6 .5-1.4 1.8-1 4.5-.2 6.8.7 2.2 1.2 5.7 2.2 7.2.6.9 1.5.5 1.8-.6l.7-3.2c.2-.8.8-1.2 1.5-1.2s1.3.4 1.5 1.2l.7 3.2c.3 1.1 1.2 1.5 1.8.6 1-1.5 1.5-5 2.2-7.2.8-2.3 1.2-5-.2-6.8-1.5-2-4.2-2-6-.5z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-serif text-2xl font-semibold tracking-wide text-white" data-i18n="brandName">Al Amal</span>
+                    <span class="block text-[9px] tracking-[0.26em] uppercase text-champagne font-semibold" data-i18n="brandSub">Dental Centre · Oujda</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-white/80">
+                <a href="#accueil" class="hover:text-champagne transition-colors" data-i18n="navHome">Accueil</a>
+                <a href="#soins" class="hover:text-champagne transition-colors" data-i18n="navTreatments">Nos soins</a>
+                <a href="#resultats" class="hover:text-champagne transition-colors" data-i18n="navResults">Résultats</a>
+                <a href="#cabinet" class="hover:text-champagne transition-colors" data-i18n="navClinic">Le cabinet</a>
+                <a href="#avis" class="hover:text-champagne transition-colors" data-i18n="navReviews">Avis</a>
+                <a href="#contact" class="hover:text-champagne transition-colors" data-i18n="navContact">Contact</a>
+            </nav>
+
+            <!-- Actions: FR|AR Toggle + Glowing CTA -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="flex items-center bg-white/10 rounded-full p-1 border border-white/15 text-xs font-semibold">
+                    <button id="btn-fr" onclick="setLanguage('fr')" class="px-2.5 py-1 rounded-full bg-champagne text-obsidian transition-all">FR</button>
+                    <button id="btn-ar" onclick="setLanguage('ar')" class="px-2.5 py-1 rounded-full text-white/80 hover:text-white transition-all">AR</button>
+                </div>
+
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-champagne text-obsidian px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold hover:bg-champagneLight transition-all shadow-gold-glow">
+                    <span data-i18n="navCta">Prendre RDV</span>
+                </a>
+
+                <!-- Mobile Menu Toggle -->
+                <button onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden p-2 rounded-xl text-white hover:bg-white/10 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-obsidian/95 backdrop-blur-xl border-t border-white/10 px-4 py-4 space-y-2">
+            <a href="#accueil" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl text-white/90 hover:bg-white/10 text-sm" data-i18n="navHome">Accueil</a>
+            <a href="#soins" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl text-white/90 hover:bg-white/10 text-sm" data-i18n="navTreatments">Nos soins</a>
+            <a href="#resultats" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl text-white/90 hover:bg-white/10 text-sm" data-i18n="navResults">Résultats</a>
+            <a href="#cabinet" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl text-white/90 hover:bg-white/10 text-sm" data-i18n="navClinic">Le cabinet</a>
+            <a href="#avis" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl text-white/90 hover:bg-white/10 text-sm" data-i18n="navReviews">Avis</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-3 px-3 rounded-xl bg-champagne text-obsidian font-semibold text-center text-sm mt-2" data-i18n="navCta">Prendre RDV</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. FULL-SCREEN DYNAMIC HERO ==================== -->
+    <section id="accueil" class="relative min-h-screen flex items-center bg-obsidian text-white pt-24 pb-16 overflow-hidden">
+        <!-- High-res Background Image + Luxury Dark Overlay -->
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1800&q=85"
+             onerror="this.style.display='none'"
+             alt="Al Amal Dental Centre Oujda"
+             class="absolute inset-0 w-full h-full object-cover object-center opacity-35 scale-105">
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/60"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/40"></div>
+
+        <!-- Ambient Floating Blobs -->
+        <div class="absolute top-1/4 -right-24 w-96 h-96 bg-tealRefined/30 rounded-full blur-[120px] animate-float pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-champagne/20 rounded-full blur-[110px] animate-float-delayed pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Hero Left Copy -->
+                <div class="lg:col-span-7 space-y-7 text-center lg:text-start">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 backdrop-blur-md border border-champagne/40 text-[11px] font-semibold tracking-[0.22em] uppercase text-champagneLight">
+                        <span class="w-2 h-2 rounded-full bg-champagne animate-pulse"></span>
+                        <span data-i18n="heroBadge">Excellence Dentaire · Oujda</span>
+                    </div>
+
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.06] tracking-tight" data-i18n="heroTitle">
+                        L'art du sourire <span class="italic text-champagne">d'exception.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-white/75 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light" data-i18n="heroSubtitle">
+                        Alliant haute technologie médicale et esthétique sur-mesure, le Dr Karim Mansouri vous accueille dans un cadre luxueux et apaisant au cœur d'Oujda.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-champagne text-obsidian px-8 py-4 rounded-full text-sm font-bold hover:bg-champagneLight transition-all shadow-gold-glow">
+                            <span data-i18n="heroBtnPrimary">Prendre rendez-vous</span>
+                            <span>→</span>
+                        </a>
+                        <a href="#resultats" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/5 backdrop-blur-md text-white px-8 py-4 rounded-full text-sm font-medium border border-white/20 hover:border-champagne hover:bg-white/10 transition-all">
+                            <span data-i18n="heroBtnSecondary">Voir les résultats</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Right Floating Glass Card -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="w-full max-w-sm bg-white/10 backdrop-blur-xl border border-white/20 rounded-[2rem] p-6 sm:p-7 shadow-2xl space-y-5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-champagneLight font-semibold" data-i18n="glassLoc">Oujda · Centre-Ville</span>
+                            <span id="live-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-semibold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span data-i18n="statusOpen">Ouvert aujourd'hui</span>
+                            </span>
+                        </div>
+
+                        <div class="h-px bg-white/10"></div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-obsidian/70 border border-champagne/40 flex flex-col items-center justify-center shrink-0">
+                                <span class="font-serif text-2xl font-bold text-champagne leading-none">4.9</span>
+                                <span class="text-[9px] text-white/60 uppercase tracking-wider mt-0.5">/ 5</span>
+                            </div>
+                            <div>
+                                <div class="flex text-champagne text-sm tracking-widest">★★★★★</div>
+                                <p class="text-sm font-semibold text-white mt-0.5" data-i18n="glassGoogle">Avis vérifiés Google</p>
+                                <p class="text-xs text-white/60" data-i18n="glassReviews">+240 patients satisfaits</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-obsidian/50 rounded-2xl p-4 border border-white/10 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs text-white/60" data-i18n="glassNext">Urgence / Consultation</p>
+                                <p class="text-sm font-semibold text-white mt-0.5" dir="ltr">+212 6 00 00 00 00</p>
+                            </div>
+                            <a href="https://wa.me/212600000000" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-champagne text-obsidian text-xs font-bold hover:bg-champagneLight transition-colors">
+                                WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <a href="#soins" aria-label="Scroll down" class="hidden sm:flex flex-col items-center gap-2 absolute bottom-6 left-1/2 -translate-x-1/2 text-white/50 hover:text-champagne transition-colors">
+            <span class="text-[10px] uppercase tracking-[0.25em]" data-i18n="scrollLabel">Découvrir</span>
+            <div class="w-5 h-8 rounded-full border border-white/30 flex justify-center p-1">
+                <div class="w-1 h-2 rounded-full bg-champagne animate-bounce"></div>
+            </div>
+        </a>
+    </section>
+
+    <!-- ==================== 3. INFINITE MARQUEE BANNER ==================== -->
+    <div class="bg-tealRefined text-white py-4 border-y border-champagne/30 overflow-hidden">
+        <div class="marquee-track items-center gap-10 text-xs sm:text-sm tracking-[0.2em] uppercase font-medium">
+            <span class="flex items-center gap-3"><span class="text-champagneLight">✦</span> <span data-i18n="m1">Implantologie</span></span>
+            <span class="flex items-center gap-3"><span class="text-champagneLight">✦</span> <span data-i18n="m2">Facettes Céramiques</span></span>
+            <span class="flex items-center gap-3"><span class="text-champagneLight">✦</span> <span data-i18n="m3">Orthodontie Invisible</span></span>
+            <span class="flex items-center gap-3"><span class="text-champagneLight">✦</span> <span data-i18n="m4">Blanchiment LED</span></span>
+            <span class="flex items-center gap-3"><span class="text-champagneLight">✦</span> <span data-i18n="m5">Radiologie 3D</span></span>
+            <span class="flex items-center gap-3"><span class="text-champagneLight">✦</span> <span data-i18n="m6">Parodontologie</span></span>
+            <!-- Duplicate -->
+            <span class="flex items-center gap-3"><span class="text-champagneLight">✦</span> <span data-i18n="m1">Implantologie</span></span>
+            <span class="flex items-center gap-3"><span class="text-champagneLight">✦</span> <span data-i18n="m2">Facettes Céramiques</span></span>
+            <span class="flex items-center gap-3"><span class="text-champagneLight">✦</span> <span data-i18n="m3">Orthodontie Invisible</span></span>
+            <span class="flex items-center gap-3"><span class="text-champagneLight">✦</span> <span data-i18n="m4">Blanchiment LED</span></span>
+            <span class="flex items-center gap-3"><span class="text-champagneLight">✦</span> <span data-i18n="m5">Radiologie 3D</span></span>
+            <span class="flex items-center gap-3"><span class="text-champagneLight">✦</span> <span data-i18n="m6">Parodontologie</span></span>
+        </div>
+    </div>
+
+    <!-- ==================== 4. ANIMATED TRUST COUNTERS BAR ==================== -->
+    <section id="counters" class="bg-white border-b border-ink/5 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <p class="font-serif text-4xl sm:text-5xl font-bold text-obsidian">
+                        +<span class="counter" data-target="1500">0</span>
+                    </p>
+                    <p class="text-xs sm:text-sm text-muted mt-1.5 font-medium" data-i18n="stat1">Patients accompagnés</p>
+                </div>
+                <div class="reveal">
+                    <p class="font-serif text-4xl sm:text-5xl font-bold text-obsidian">
+                        <span class="counter" data-target="10">0</span>+
+                    </p>
+                    <p class="text-xs sm:text-sm text-muted mt-1.5 font-medium" data-i18n="stat2">Années d'expérience</p>
+                </div>
+                <div class="reveal">
+                    <p class="font-serif text-4xl sm:text-5xl font-bold text-tealRefined">
+                        <span class="counter" data-target="98">0</span>%
+                    </p>
+                    <p class="text-xs sm:text-sm text-muted mt-1.5 font-medium" data-i18n="stat3">Taux de satisfaction</p>
+                </div>
+                <div class="reveal">
+                    <p class="font-serif text-4xl sm:text-5xl font-bold text-champagne">
+                        3D
+                    </p>
+                    <p class="text-xs sm:text-sm text-muted mt-1.5 font-medium" data-i18n="stat4">Technologie numérique</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE CARE & TREATMENTS ==================== -->
+    <section id="soins" class="py-20 lg:py-28 bg-offwhite">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-[0.22em] text-champagne" data-i18n="servicesEyebrow">NOS SOINS D'EXCELLENCE</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-obsidian mt-2" data-i18n="servicesTitle">Des traitements sur-mesure</h2>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterTreatments('all', this)" class="filter-tab active px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-white transition-all" data-i18n="tabAll">Tous</button>
+                    <button onclick="filterTreatments('esthetique', this)" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold bg-white text-ink border border-ink/10 hover:border-champagne transition-all" data-i18n="tabEsthetic">Esthétique</button>
+                    <button onclick="filterTreatments('chirurgie', this)" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold bg-white text-ink border border-ink/10 hover:border-champagne transition-all" data-i18n="tabSurgery">Chirurgie & Implants</button>
+                    <button onclick="filterTreatments('soins', this)" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold bg-white text-ink border border-ink/10 hover:border-champagne transition-all" data-i18n="tabCare">Soins & Orthodontie</button>
+                </div>
+            </div>
+
+            <div id="treatments-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Card 1: Facettes E-Max -->
+                <article data-category="esthetique" class="treatment-card bg-white rounded-[1.75rem] overflow-hidden border border-ink/8 shadow-luxury flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/0B1315/C8A97E?text=Facettes+E-Max'" alt="Facettes E-Max" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md text-champagneLight text-[10px] font-semibold uppercase tracking-wider" data-i18n="dur2Visits">2 séances</span>
+                    </div>
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2" data-i18n="t1Title">Facettes Céramiques E-Max</h3>
+                        <p class="text-sm text-muted leading-relaxed mb-6 flex-grow" data-i18n="t1Desc">Sublimez la teinte et la symétrie de votre sourire grâce à des facettes ultra-fines au rendu naturel.</p>
+                        <button onclick="bookTreatment('Facettes & Esthétique')" class="w-full py-3 rounded-xl bg-offwhite hover:bg-obsidian hover:text-champagne text-obsidian text-xs font-bold uppercase tracking-wider transition-all border border-ink/10" data-i18n="btnBookCare">
+                            Réserver ce soin →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 2: Implants -->
+                <article data-category="chirurgie" class="treatment-card bg-white rounded-[1.75rem] overflow-hidden border border-ink/8 shadow-luxury flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/0B1315/C8A97E?text=Implantologie+3D'" alt="Implants Dentaires" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md text-champagneLight text-[10px] font-semibold uppercase tracking-wider" data-i18n="dur45m">45 min</span>
+                    </div>
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2" data-i18n="t2Title">Implantologie 3D</h3>
+                        <p class="text-sm text-muted leading-relaxed mb-6 flex-grow" data-i18n="t2Desc">Remplacement définitif et confortable des dents manquantes avec guidage chirurgical numérique de haute précision.</p>
+                        <button onclick="bookTreatment('Implants dentaires')" class="w-full py-3 rounded-xl bg-offwhite hover:bg-obsidian hover:text-champagne text-obsidian text-xs font-bold uppercase tracking-wider transition-all border border-ink/10" data-i18n="btnBookCare">
+                            Réserver ce soin →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 3: Blanchiment LED -->
+                <article data-category="esthetique" class="treatment-card bg-white rounded-[1.75rem] overflow-hidden border border-ink/8 shadow-luxury flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/0B1315/C8A97E?text=Blanchiment+LED'" alt="Blanchiment LED" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md text-champagneLight text-[10px] font-semibold uppercase tracking-wider" data-i18n="dur60m">60 min</span>
+                    </div>
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2" data-i18n="t3Title">Blanchiment LED</h3>
+                        <p class="text-sm text-muted leading-relaxed mb-6 flex-grow" data-i18n="t3Desc">Éclaircissement sécurisé et indolore permettant de gagner plusieurs teintes dès la première séance.</p>
+                        <button onclick="bookTreatment('Blanchiment dentaire')" class="w-full py-3 rounded-xl bg-offwhite hover:bg-obsidian hover:text-champagne text-obsidian text-xs font-bold uppercase tracking-wider transition-all border border-ink/10" data-i18n="btnBookCare">
+                            Réserver ce soin →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 4: Orthodontie Invisible -->
+                <article data-category="soins" class="treatment-card bg-white rounded-[1.75rem] overflow-hidden border border-ink/8 shadow-luxury flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/0B1315/C8A97E?text=Orthodontie+Invisible'" alt="Orthodontie Invisible" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md text-champagneLight text-[10px] font-semibold uppercase tracking-wider" data-i18n="durFollow">Suivi mensuel</span>
+                    </div>
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2" data-i18n="t4Title">Orthodontie Invisible</h3>
+                        <p class="text-sm text-muted leading-relaxed mb-6 flex-grow" data-i18n="t4Desc">Gouttières transparentes sur-mesure pour aligner vos dents en toute discrétion, sans bagues métalliques.</p>
+                        <button onclick="bookTreatment('Orthodontie')" class="w-full py-3 rounded-xl bg-offwhite hover:bg-obsidian hover:text-champagne text-obsidian text-xs font-bold uppercase tracking-wider transition-all border border-ink/10" data-i18n="btnBookCare">
+                            Réserver ce soin →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 5: Parodontologie -->
+                <article data-category="chirurgie" class="treatment-card bg-white rounded-[1.75rem] overflow-hidden border border-ink/8 shadow-luxury flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/0B1315/C8A97E?text=Parodontologie'" alt="Parodontologie" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md text-champagneLight text-[10px] font-semibold uppercase tracking-wider" data-i18n="dur40m">40 min</span>
+                    </div>
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2" data-i18n="t5Title">Parodontologie & Laser</h3>
+                        <p class="text-sm text-muted leading-relaxed mb-6 flex-grow" data-i18n="t5Desc">Traitement doux des gencives assisté par laser pour une cicatrisation rapide et une santé bucco-dentaire durable.</p>
+                        <button onclick="bookTreatment('Consultation / Contrôle')" class="w-full py-3 rounded-xl bg-offwhite hover:bg-obsidian hover:text-champagne text-obsidian text-xs font-bold uppercase tracking-wider transition-all border border-ink/10" data-i18n="btnBookCare">
+                            Réserver ce soin →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 6: Soins & Radiologie 3D -->
+                <article data-category="soins" class="treatment-card bg-white rounded-[1.75rem] overflow-hidden border border-ink/8 shadow-luxury flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/0B1315/C8A97E?text=Radiologie+3D'" alt="Radiologie 3D" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md text-champagneLight text-[10px] font-semibold uppercase tracking-wider" data-i18n="dur30m">30 min</span>
+                    </div>
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2" data-i18n="t6Title">Soins & Radiologie 3D</h3>
+                        <p class="text-sm text-muted leading-relaxed mb-6 flex-grow" data-i18n="t6Desc">Détartrage, soins sans douleur et diagnostic panoramique 3D directement au cabinet.</p>
+                        <button onclick="bookTreatment('Consultation / Contrôle')" class="w-full py-3 rounded-xl bg-offwhite hover:bg-obsidian hover:text-champagne text-obsidian text-xs font-bold uppercase tracking-wider transition-all border border-ink/10" data-i18n="btnBookCare">
+                            Réserver ce soin →
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. INTERACTIVE BEFORE/AFTER SHOWCASE ==================== -->
+    <section id="resultats" class="py-20 lg:py-28 bg-obsidian text-white relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-tealRefined/20 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-champagne" data-i18n="baEyebrow">RÉSULTATS CLINIQUES</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold mt-2" data-i18n="baTitle">Faites glisser pour comparer</h2>
+                <p class="text-sm text-white/65 mt-3" data-i18n="baSubtitle">Découvrez la transformation esthétique sur nos cas illustratifs.</p>
+            </div>
+
+            <!-- Case Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8 reveal">
+                <button id="tab-case-1" onclick="selectCase(1)" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-champagne text-obsidian shadow-gold-glow transition-all" data-i18n="case1Btn">
+                    Cas 01 · Facettes E-Max
+                </button>
+                <button id="tab-case-2" onclick="selectCase(2)" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/10 text-white border border-white/15 hover:border-champagne transition-all" data-i18n="case2Btn">
+                    Cas 02 · Blanchiment & Alignement
+                </button>
+            </div>
+
+            <!-- Draggable Slider -->
+            <div class="bg-obsidianLight p-3 sm:p-4 rounded-[2rem] border border-white/10 shadow-2xl reveal">
+                <div id="ba-container" class="ba-container aspect-[16/10] rounded-[1.5rem] bg-obsidian">
+                    <!-- BEFORE -->
+                    <img id="ba-before-img"
+                         src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=80"
+                         onerror="this.src='https://placehold.co/1200x750/132024/FFFFFF?text=Avant'"
+                         alt="Avant"
+                         class="w-full h-full object-cover object-center filter grayscale-[75%] brightness-75 contrast-95 pointer-events-none">
+                    <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-black/65 text-white text-[11px] font-semibold uppercase tracking-wider backdrop-blur-md" data-i18n="labelBefore">Avant</span>
+
+                    <!-- AFTER -->
+                    <div id="ba-after-wrapper" class="ba-after-wrapper" style="clip-path: inset(0 0 0 50%);">
+                        <img id="ba-after-img"
+                             src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=80"
+                             onerror="this.src='https://placehold.co/1200x750/0D5C63/C8A97E?text=Apres'"
+                             alt="Après"
+                             class="w-full h-full object-cover object-center brightness-110 contrast-105 pointer-events-none">
+                        <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-champagne text-obsidian text-[11px] font-bold uppercase tracking-wider" data-i18n="labelAfter">Après</span>
+                    </div>
+
+                    <!-- Handle -->
+                    <div id="ba-handle" class="ba-handle" style="left: 50%;">
+                        <div class="ba-knob">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <p id="ba-caption" class="font-medium text-champagneLight" data-i18n="case1Desc">Harmonisation du sourire et éclaircissement naturel par facettes céramiques (simulation démo).</p>
+                    <p class="text-white/50 italic text-[11px]" data-i18n="baDisclaimer">Images à titre illustratif ; chaque résultat dépend de l'évaluation médicale.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. THE DOCTOR & CLINIC SHOWCASE ==================== -->
+    <section id="cabinet" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Asymmetric Copy -->
+                <div class="lg:col-span-6 space-y-6 reveal">
+                    <span class="text-xs font-bold uppercase tracking-[0.22em] text-champagne" data-i18n="docEyebrow">LE CABINET & L'EXPERTISE</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-obsidian leading-tight" data-i18n="docTitle">Dr Karim Mansouri</h2>
+                    <p class="text-sm font-semibold uppercase tracking-widest text-tealRefined" data-i18n="docRole">Chirurgien-Dentiste · Implantologie & Esthétique</p>
+                    <p class="text-base text-muted leading-relaxed" data-i18n="docBio">
+                        Fort de plus de 10 ans d'expérience, le Dr Karim Mansouri met un point d'honneur à offrir des soins sans douleur dans un environnement d'hygiène irréprochable. Chaque diagnostic s'appuie sur l'imagerie numérique de dernière génération.
+                    </p>
+
+                    <!-- Tech Highlights -->
+                    <div class="grid sm:grid-cols-3 gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-offwhite border border-ink/5">
+                            <p class="font-bold text-obsidian text-sm" data-i18n="tech1">Scanner 3D</p>
+                            <p class="text-xs text-muted mt-1" data-i18n="tech1Sub">Empreintes optiques sans pâte</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-offwhite border border-ink/5">
+                            <p class="font-bold text-obsidian text-sm" data-i18n="tech2">Laser Dentaire</p>
+                            <p class="text-xs text-muted mt-1" data-i18n="tech2Sub">Soins doux et précis</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-offwhite border border-ink/5">
+                            <p class="font-bold text-obsidian text-sm" data-i18n="tech3">Stérilisation B</p>
+                            <p class="text-xs text-muted mt-1" data-i18n="tech3Sub">Protocoles hospitaliers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sleek Gallery Grid -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4 reveal">
+                    <div class="col-span-1 row-span-2 rounded-[1.75rem] overflow-hidden shadow-luxury h-full min-h-[340px]">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x800/0B1315/C8A97E?text=Dr+Mansouri'" alt="Dr Karim Mansouri" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="rounded-[1.5rem] overflow-hidden shadow-luxury h-44">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=80" alt="Salle de soin moderne" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="rounded-[1.5rem] overflow-hidden shadow-luxury h-44">
+                        <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=700&q=80" alt="Équipement 3D" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. GOOGLE REVIEWS ==================== -->
+    <section id="avis" class="py-20 lg:py-28 bg-offwhite border-t border-ink/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-champagne" data-i18n="revEyebrow">AVIS VÉRIFIÉS</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-obsidian mt-2" data-i18n="revTitle">La confiance de nos patients à Oujda</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <div class="bg-white rounded-3xl p-8 border border-ink/5 shadow-luxury reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-champagne tracking-widest">★★★★★</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-tealRefined/10 text-tealRefined">Google</span>
+                    </div>
+                    <p class="text-sm text-muted leading-relaxed mb-6 italic" data-i18n="rev1Text">"Un cabinet magnifique d'une propreté irréprochable. Le résultat de mes facettes E-Max est bluffant de naturel. Merci au Dr Mansouri !"</p>
+                    <p class="font-bold text-obsidian text-sm">Salma B.</p>
+                    <p class="text-xs text-muted" data-i18n="rev1Loc">Oujda · Facettes E-Max</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 border border-ink/5 shadow-luxury reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-champagne tracking-widest">★★★★★</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-tealRefined/10 text-tealRefined">Google</span>
+                    </div>
+                    <p class="text-sm text-muted leading-relaxed mb-6 italic" data-i18n="rev2Text">"Accueil chaleureux, ponctualité exemplaire et soins sans aucune douleur pour mon implant. Je recommande les yeux fermés à Oujda."</p>
+                    <p class="font-bold text-obsidian text-sm">Youssef E.</p>
+                    <p class="text-xs text-muted" data-i18n="rev2Loc">Oujda · Implantologie 3D</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 border border-ink/5 shadow-luxury reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-champagne tracking-widest">★★★★★</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-tealRefined/10 text-tealRefined">Google</span>
+                    </div>
+                    <p class="text-sm text-muted leading-relaxed mb-6 italic" data-i18n="rev3Text">"Réservation super rapide sur WhatsApp, équipement ultra moderne et résultat magnifique pour mon blanchiment LED."</p>
+                    <p class="font-bold text-obsidian text-sm">Amina K.</p>
+                    <p class="text-xs text-muted" data-i18n="rev3Loc">Oujda · Blanchiment LED</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. BOOKING & CONTACT ==================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Contact Info & Map -->
+                <div class="lg:col-span-5 space-y-7 reveal">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.22em] text-champagne" data-i18n="contactEyebrow">NOUS CONTACTER</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-obsidian mt-2" data-i18n="contactTitle">Prenez rendez-vous</h2>
+                    </div>
+
+                    <div class="space-y-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-offwhite border border-ink/5">
+                            <p class="font-bold text-obsidian" data-i18n="addrLabel">Adresse</p>
+                            <p class="text-muted mt-1" data-i18n="addrValue">Immeuble Al Amal, 2ème étage, Boulevard Mohammed V, 60000 Oujda, Maroc</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-offwhite border border-ink/5">
+                            <p class="font-bold text-obsidian" data-i18n="hoursLabel">Horaires</p>
+                            <p class="text-muted mt-1" data-i18n="hoursWeek">Lun – Ven : 09h00 – 13h00 / 15h00 – 19h00</p>
+                            <p class="text-muted" data-i18n="hoursSat">Samedi : 09h00 – 13h30</p>
+                        </div>
+                    </div>
+
+                    <!-- Styled Map Embed -->
+                    <div class="rounded-2xl overflow-hidden border border-ink/10 h-52 shadow-sm">
+                        <iframe title="Localisation Oujda" src="https://www.openstreetmap.org/export/embed.html?bbox=-1.925%2C34.675%2C-1.895%2C34.695&layer=mapnik" class="w-full h-full border-0 grayscale contrast-105"></iframe>
+                    </div>
+                </div>
+
+                <!-- Right Appointment Form -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="bg-obsidian text-white rounded-[2rem] p-8 sm:p-10 shadow-2xl border border-champagne/25">
+                        <h3 class="font-serif text-3xl font-semibold mb-2" data-i18n="formTitle">Demande rapide via WhatsApp</h3>
+                        <p class="text-sm text-white/65 mb-8" data-i18n="formSub">Sélectionnez votre soin et votre créneau préféré : notre secrétariat vous confirme rapidement.</p>
+
+                        <form id="rdv-form" onsubmit="sendToWhatsApp(event)" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-champagneLight mb-2" data-i18n="fName">Nom complet *</label>
+                                    <input type="text" id="name" required placeholder="Ex: Ahmed Benali" class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder:text-white/40 focus:outline-none focus:border-champagne text-sm">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-champagneLight mb-2" data-i18n="fPhone">Téléphone *</label>
+                                    <input type="tel" id="phone" required placeholder="06 00 00 00 00" class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder:text-white/40 focus:outline-none focus:border-champagne text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="service" class="block text-xs font-semibold uppercase tracking-wider text-champagneLight mb-2" data-i18n="fService">Soin souhaité</label>
+                                    <select id="service" class="w-full px-4 py-3.5 rounded-xl bg-obsidianLight border border-white/15 text-white focus:outline-none focus:border-champagne text-sm">
+                                        <option value="Consultation / Contrôle">Consultation / Contrôle</option>
+                                        <option value="Facettes & Esthétique">Facettes & Esthétique</option>
+                                        <option value="Implants dentaires">Implants dentaires</option>
+                                        <option value="Blanchiment dentaire">Blanchiment dentaire</option>
+                                        <option value="Orthodontie">Orthodontie</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="slot" class="block text-xs font-semibold uppercase tracking-wider text-champagneLight mb-2" data-i18n="fSlot">Créneau préféré</label>
+                                    <select id="slot" class="w-full px-4 py-3.5 rounded-xl bg-obsidianLight border border-white/15 text-white focus:outline-none focus:border-champagne text-sm">
+                                        <option value="Matin (09h - 13h)">Matin (09h00 – 13h00)</option>
+                                        <option value="Après-midi (15h - 19h)">Après-midi (15h00 – 19h00)</option>
+                                        <option value="Samedi matin">Samedi matin</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-champagne hover:bg-champagneLight text-obsidian font-bold text-sm transition-all shadow-gold-glow" data-i18n="fSubmit">
+                                Envoyer ma demande sur WhatsApp →
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian text-white/60 py-8 border-t border-white/10 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="font-serif text-lg text-white">Al Amal Dental Centre</p>
+            <p data-i18n="footerCopy">© 2026 Dr Karim Mansouri · Oujda, Maroc. Site démo.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Pulse (Desktop) -->
+    <a href="https://wa.me/212600000000" target="_blank" rel="noopener" aria-label="WhatsApp" class="hidden md:flex fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-obsidian border-2 border-champagne text-champagne items-center justify-center pulse-gold hover:scale-110 transition-transform">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .15 5.34.15 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.32-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.43-8.42z"/>
+        </svg>
+    </a>
+
+    <!-- ==================== 10. MOBILE FIXED BOTTOM ACTION BAR ==================== -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-obsidian/95 backdrop-blur-xl border-t border-champagne/30 px-2 py-2.5 grid grid-cols-3 gap-2">
+        <a href="tel:+212536000000" class="flex flex-col items-center justify-center py-1 rounded-xl text-white">
+            <svg class="w-5 h-5 text-champagne mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            <span class="text-[11px]" data-i18n="mobCall">Appeler</span>
+        </a>
+        <a href="https://wa.me/212600000000" target="_blank" rel="noopener" class="flex flex-col items-center justify-center py-1 rounded-xl bg-champagne text-obsidian font-bold">
+            <svg class="w-5 h-5 mb-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .15 5.34.15 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.32-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.43-8.42z"/></svg>
+            <span class="text-[11px]">WhatsApp</span>
+        </a>
+        <a href="https://maps.google.com/?q=Boulevard+Mohammed+V+Oujda" target="_blank" rel="noopener" class="flex flex-col items-center justify-center py-1 rounded-xl text-white">
+            <svg class="w-5 h-5 text-champagne mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span class="text-[11px]" data-i18n="mobMap">Itinéraire</span>
+        </a>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Translations FR / AR
+        const translations = {
+            fr: {
+                brandName: "Al Amal", brandSub: "Dental Centre · Oujda",
+                navHome: "Accueil", navTreatments: "Nos soins", navResults: "Résultats", navClinic: "Le cabinet", navReviews: "Avis", navContact: "Contact", navCta: "Prendre RDV",
+                heroBadge: "Excellence Dentaire · Oujda", heroTitle: 'L\'art du sourire <span class="italic text-champagne">d\'exception.</span>',
+                heroSubtitle: "Alliant haute technologie médicale et esthétique sur-mesure, le Dr Karim Mansouri vous accueille dans un cadre luxueux et apaisant au cœur d'Oujda.",
+                heroBtnPrimary: "Prendre rendez-vous", heroBtnSecondary: "Voir les résultats",
+                glassLoc: "Oujda · Centre-Ville", statusOpen: "Ouvert aujourd'hui", glassGoogle: "Avis vérifiés Google", glassReviews: "+240 patients satisfaits", glassNext: "Urgence / Consultation", scrollLabel: "Découvrir",
+                m1: "Implantologie", m2: "Facettes Céramiques", m3: "Orthodontie Invisible", m4: "Blanchiment LED", m5: "Radiologie 3D", m6: "Parodontologie",
+                stat1: "Patients accompagnés", stat2: "Années d'expérience", stat3: "Taux de satisfaction", stat4: "Technologie numérique",
+                servicesEyebrow: "NOS SOINS D'EXCELLENCE", servicesTitle: "Des traitements sur-mesure", tabAll: "Tous", tabEsthetic: "Esthétique", tabSurgery: "Chirurgie & Implants", tabCare: "Soins & Orthodontie",
+                btnBookCare: "Réserver ce soin →",
+                baEyebrow: "RÉSULTATS CLINIQUES", baTitle: "Faites glisser pour comparer", baSubtitle: "Découvrez la transformation esthétique sur nos cas illustratifs.",
+                case1Btn: "Cas 01 · Facettes E-Max", case2Btn: "Cas 02 · Blanchiment & Alignement", labelBefore: "Avant", labelAfter: "Après",
+                docEyebrow: "LE CABINET & L'EXPERTISE", docTitle: "Dr Karim Mansouri", docRole: "Chirurgien-Dentiste · Implantologie & Esthétique",
+                revEyebrow: "AVIS VÉRIFIÉS", revTitle: "La confiance de nos patients à Oujda",
+                contactEyebrow: "NOUS CONTACTER", contactTitle: "Prenez rendez-vous", formTitle: "Demande rapide via WhatsApp",
+                fName: "Nom complet *", fPhone: "Téléphone *", fService: "Soin souhaité", fSlot: "Créneau préféré", fSubmit: "Envoyer ma demande sur WhatsApp →",
+                mobCall: "Appeler", mobMap: "Itinéraire"
+            },
+            ar: {
+                brandName: "الأمل", brandSub: "مركز طب الأسنان · وجدة",
+                navHome: "الرئيسية", navTreatments: "خدماتنا", navResults: "النتائج", navClinic: "العيادة", navReviews: "آراء المرضى", navContact: "تواصل معنا", navCta: "احجز موعدك",
+                heroBadge: "تميز في طب الأسنان · وجدة", heroTitle: 'فن الابتسامة <span class="text-champagne">الاستثنائية.</span>',
+                heroSubtitle: "يجمع الدكتور كريم منصوري بين التكنولوجيا الطبية العالية والتجميل الدقيق ليمنحكم ابتسامة طبيعية في قلب مدينة وجدة.",
+                heroBtnPrimary: "احجز موعدك الآن", heroBtnSecondary: "شاهد النتائج",
+                glassLoc: "وجدة · وسط المدينة", statusOpen: "مفتوح اليوم", glassGoogle: "تقييمات جوجل موثقة", glassReviews: "+240 مريض راضٍ", glassNext: "استشارة / مستعجلات", scrollLabel: "اكتشف المزيد",
+                m1: "زراعة الأسنان", m2: "القشور التجميلية", m3: "تقويم شفاف", m4: "تبييض بالليزر LED", m5: "أشعة ثلاثية الأبعاد", m6: "علاج اللثة",
+                stat1: "مريض تمت مرافقته", stat2: "سنوات الخبرة", stat3: "نسبة الرضا", stat4: "تقنية رقمية",
+                servicesEyebrow: "خدماتنا المتميزة", servicesTitle: "علاجات مصممة خصيصاً لك", tabAll: "الكل", tabEsthetic: "تجميل الأسنان", tabSurgery: "جراحة وزراعة", tabCare: "علاجات وتقويم",
+                btnBookCare: "احجز هذا العلاج ←",
+                baEyebrow: "النتائج السريرية", baTitle: "اسحب للمقارنة", baSubtitle: "اكتشف التحول التجميلي عبر حالات توضيحية.",
+                case1Btn: "الحالة 01 · قشور E-Max", case2Btn: "الحالة 02 · تبييض وتقويم", labelBefore: "قبل", labelAfter: "بعد",
+                docEyebrow: "العيادة والخبرة", docTitle: "الدكتور كريم منصوري", docRole: "جراح أسنان · زراعة وتجميل",
+                revEyebrow: "آراء موثقة", revTitle: "ثقة مرضانا في وجدة",
+                contactEyebrow: "تواصل معنا", contactTitle: "احجز موعدك", formTitle: "طلب سريع عبر واتساب",
+                fName: "الاسم الكامل *", fPhone: "رقم الهاتف *", fService: "العلاج المطلوب", fSlot: "الوقت المفضل", fSubmit: "إرسال الطلب عبر واتساب ←",
+                mobCall: "اتصال", mobMap: "المسار"
+            }
+        };
+
+        let currentLang = 'fr';
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.setAttribute('lang', lang);
+            document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            document.getElementById('btn-fr').className = lang === 'fr' ? "px-2.5 py-1 rounded-full bg-champagne text-obsidian transition-all" : "px-2.5 py-1 rounded-full text-white/80 hover:text-white transition-all";
+            document.getElementById('btn-ar').className = lang === 'ar' ? "px-2.5 py-1 rounded-full bg-champagne text-obsidian transition-all" : "px-2.5 py-1 rounded-full text-white/80 hover:text-white transition-all";
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) el.innerHTML = translations[lang][key];
+            });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // 2. Filter Treatments
+        function filterTreatments(category, btn) {
+            document.querySelectorAll('.filter-tab').forEach(t => {
+                t.className = "filter-tab px-4 py-2 rounded-full text-xs font-semibold bg-white text-ink border border-ink/10 hover:border-champagne transition-all";
+            });
+            btn.className = "filter-tab active px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-white transition-all";
+
+            document.querySelectorAll('#treatments-grid article').forEach(card => {
+                const match = category === 'all' || card.getAttribute('data-category') === category;
+                card.style.display = match ? 'flex' : 'none';
+            });
+        }
+
+        // Pre-select treatment and scroll to booking
+        function bookTreatment(serviceName) {
+            const select = document.getElementById('service');
+            select.value = serviceName;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 3. Before / After Slider
+        const baContainer = document.getElementById('ba-container');
+        const baAfterWrapper = document.getElementById('ba-after-wrapper');
+        const baHandle = document.getElementById('ba-handle');
+        let isDragging = false;
+
+        function updateSlider(clientX) {
+            const rect = baContainer.getBoundingClientRect();
+            const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+            baAfterWrapper.style.clipPath = `inset(0 0 0 ${pct}%)`;
+            baHandle.style.left = `${pct}%`;
+        }
+        baContainer.addEventListener('mousedown', e => { isDragging = true; updateSlider(e.clientX); });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+        window.addEventListener('mousemove', e => { if (isDragging) updateSlider(e.clientX); });
+        baContainer.addEventListener('touchstart', e => { isDragging = true; updateSlider(e.touches[0].clientX); }, { passive: true });
+        window.addEventListener('touchend', () => { isDragging = false; });
+        baContainer.addEventListener('touchmove', e => { if (isDragging) updateSlider(e.touches[0].clientX); }, { passive: true });
+
+        function selectCase(num) {
+            const t1 = document.getElementById('tab-case-1');
+            const t2 = document.getElementById('tab-case-2');
+            const bImg = document.getElementById('ba-before-img');
+            const aImg = document.getElementById('ba-after-img');
+            if (num === 1) {
+                t1.className = "px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-champagne text-obsidian shadow-gold-glow transition-all";
+                t2.className = "px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/10 text-white border border-white/15 hover:border-champagne transition-all";
+                bImg.src = aImg.src = "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=80";
+            } else {
+                t2.className = "px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-champagne text-obsidian shadow-gold-glow transition-all";
+                t1.className = "px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/10 text-white border border-white/15 hover:border-champagne transition-all";
+                bImg.src = aImg.src = "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80";
+            }
+            baAfterWrapper.style.clipPath = 'inset(0 0 0 50%)';
+            baHandle.style.left = '50%';
+        }
+
+        // 4. WhatsApp Form Submission
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const service = document.getElementById('service').value;
+            const slot = document.getElementById('slot').value;
+            const msg = currentLang === 'fr'
+                ? `Salam Al Amal Dental Centre,\nNouvelle demande de RDV :\n• Nom : ${name}\n• Téléphone : ${phone}\n• Soin : ${service}\n• Créneau : ${slot}`
+                : `السلام عليكم مركز الأمل لطب الأسنان،\nطلب موعد جديد:\n• الاسم: ${name}\n• الهاتف: ${phone}\n• العلاج: ${service}\n• الوقت المفضل: ${slot}`;
+            window.open(`https://wa.me/212600000000?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        }
+
+        // 5. Scroll Reveal + Animated Counters
+        const revealObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        let countersStarted = false;
+        const counterObserver = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting && !countersStarted) {
+                countersStarted = true;
+                document.querySelectorAll('.counter').forEach(el => {
+                    const target = +el.getAttribute('data-target');
+                    let current = 0;
+                    const step = Math.ceil(target / 45);
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) { el.textContent = target; clearInterval(timer); }
+                        else { el.textContent = current; }
+                    }, 30);
+                });
+            }
+        }, { threshold: 0.3 });
+        counterObserver.observe(document.getElementById('counters'));
+    </script>
+</body>
+</html>
